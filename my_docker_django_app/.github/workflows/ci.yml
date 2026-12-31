@@ -1,0 +1,19 @@
+name: Testing
+on: run
+
+jobs:
+  test_project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run Django and Selenium tests
+        run: |
+          pip3 install --user django
+          python3 manage.py test
+  test_react:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run React tests
+        run: |
+          npm test
