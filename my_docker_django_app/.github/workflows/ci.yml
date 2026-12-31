@@ -13,7 +13,12 @@ jobs:
   test_react:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - name: Run React tests
-        run: |
-          npm test
+    -
+      name: Set up Docker Compose
+      uses: docker/setup-compose-action@v2
+      with:
+        version: latest
+    - uses: actions/checkout@v7
+    - name: Run React Tests
+      run: |
+        docker compose run -e CI=true --build app npm test
